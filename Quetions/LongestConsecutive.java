@@ -10,6 +10,8 @@ public class LongestConsecutive {
 
         Set<Integer> numSet = new HashSet<>();
         for (int num : nums) {
+
+            
             numSet.add(num);
         }
 
