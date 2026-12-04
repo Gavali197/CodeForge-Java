@@ -3,28 +3,27 @@ package Java.Quetions;
 public class LongestSubArraySum {
     public static int longestSubarrayNonNegative(int[] nums, int k) {
         int left = 0;
-        long currentSum = 0L;
+        long currNum = 0L;
         int maxLen = 0;
 
-        for (int right = 0; right < nums.length; right++) {
-            currentSum += nums[right];
+        for(int right = 0; right < nums.length; right++){
+            currNum+=nums[right];
 
-            while (currentSum > k && left <= right) {
-                currentSum -= nums[left];
+            while (currNum > k && left <= right) {
+                currNum -= nums[left];
                 left++;
             }
 
-            if (currentSum == k) {
-                maxLen = Math.max(maxLen, right - left + 1);
+            if(currNum == k){
+                maxLen = Math.max(maxLen, right-left + 1);
             }
         }
-
+        System.out.println(maxLen);
         return maxLen;
     }
-}   
-        
-    
+
     public static void main(String[] args) {
-        
+        int[] arr = {10, 5, 2, 7, 1, 9};
+        longestSubarrayNonNegative(arr, 15);
     }
 }
