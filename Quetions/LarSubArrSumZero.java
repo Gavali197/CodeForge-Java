@@ -14,19 +14,22 @@ public class LarSubArrSumZero {
         int prefix = 0;
 
         for (int i = 0; i < arr.length; i++) {
-            prefix += arr[i];
-
+            prefix += arr[i];   //this is way to take prefix count
+            System.out.print(prefix + " ");
             if(prefix == 0){
                 cnt = i + 1;
             }else{
-                 if (map.containsKey(prefix)) {
+                 if (map.containsKey(prefix))
+                {
                 cnt = Math.max(cnt, i - map.get(prefix));
-            }else{
+                }
+                else
+                {
                     map.put(prefix, i);
                 }
             }
         }
-        System.out.println(cnt);
+        System.out.print(cnt);
         return cnt;
     }
     public static void main(String[] args) {
