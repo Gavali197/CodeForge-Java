@@ -14,7 +14,25 @@ public class FindMinSorted {
         return low;
         }
 
+        public static int CheckMin(int[] nums){
+            int low = 0;
+            int ans = Math.min(low, low);
+            int high = nums.length - 1;
+            while (low <= high) {
+                int mid = low + (high - low) / 2;
+                if(nums[mid] <= nums[low]){
+                    ans = nums[low];
+                    low = mid + 1;
+                }else{
+                    high = mid -1;
+                    ans = nums[mid];
+                }
+            }
+        return ans;
+
+        }
+
         public static void main(String[] args) {
-        findMin(null)
+    
         }
 }
